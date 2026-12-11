@@ -48,7 +48,7 @@
 			<table class='tbl-30'>
 				<tr>
 					<td>Title</td>
-					<td><input type="text" name="title" value="<?php echo $title?>"></td>
+					<td><input type="text" name="title" value="<?php echo e($title);?>"></td>
 				</tr>
 
 				<tr>
@@ -58,7 +58,7 @@
 						if($current_image!="")
 						{
 							?>
-							<img src="<?php echo SITEURL;?>images/category/<?php echo $current_image; ?>"width="150px">
+							<img src="<?php echo SITEURL;?>images/category/<?php echo e($current_image);?>"width="150px">
 							<?php
 						}
 						else 
@@ -95,8 +95,8 @@
 
 				<tr>
 					<td>
-							<input type="hidden" name="current_image" value="<?php echo $current_image ;?>" >
-							<input type="hidden" name="id" value="<?php echo $id;?>">
+							<input type="hidden" name="current_image" value="<?php echo e($current_image);?>" >
+							<input type="hidden" name="id" value="<?php echo e($id);?>">
 							<input type="submit" name="submit" value="Update Category" class="btn-secondary">
 					</td>		
 				</tr>
@@ -127,7 +127,14 @@
 						
 						//Auto Rename our Image
 						//Get the Extension of our Image
-						$ext= end(explode('.',$image_name));
+						$ext=strtolower(pathinfo($image_name,PATHINFO_EXTENSION));
+						//only allow picture files, so a .php file can not be uploaded and run
+						if(!in_array($ext,array('jpg','jpeg','png','gif')) || getimagesize($_FILES['image']['tmp_name'])===false)
+						{
+							$_SESSION['upload']="<div class='error'>Only jpg, jpeg, png or gif images can be uploaded</div>";
+							header("location:".SITEURL.'admin/manage-category.php');
+							die();
+						}
 
 						//Rename the Image 
 						$image_name="Food_Category_".rand(000,999).'.'.$ext;//e.g. food_category_834.jpg
@@ -152,7 +159,7 @@
 						//B.remove the current image
 						if($current_image!="")
 						{
-							$remove_path="../images/category/".$current_image;
+							$remove_path="../images/category/".basename($current_image);
 							$remove= unlink($remove_path);
 
 							//check whether the image is removed or not

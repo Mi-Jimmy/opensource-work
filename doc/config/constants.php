@@ -36,4 +36,26 @@
 		}
 		return $result;
 	}
+
+	//Make text safe to print inside HTML, so typed-in text can not add scripts to the page
+	function e($text)
+	{
+		return htmlspecialchars((string)$text,ENT_QUOTES,'UTF-8');
+	}
+
+	//Check an admin's password
+	//Old accounts were saved with md5: they still work once, and the password is saved again with password_hash
+	function admin_password_ok($conn,$row,$password)
+	{
+		if(password_verify($password,$row['password']))
+		{
+			return true;
+		}
+		if(hash_equals($row['password'],md5($password)))
+		{
+			db_query($conn,"UPDATE tbl_admin SET password=? WHERE id=?",'si',array(password_hash($password,PASSWORD_DEFAULT),$row['id']));
+			return true;
+		}
+		return false;
+	}
 ?>

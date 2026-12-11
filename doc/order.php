@@ -29,6 +29,7 @@
                 //food not available
                 //redirect to home page
                 header("location:".SITEURL);
+                exit();
             }
 
         }
@@ -36,6 +37,7 @@
         {
             //redirect to homepage
             header("location:".SITEURL);
+            exit();
         }
 
 
@@ -62,7 +64,7 @@
                                      {
                                          ?>
                                          <div class="food-menu-img">
-                                          <img src="<?php echo SITEURL?>images/food/<?php echo $image_name;?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
+                                          <img src="<?php echo SITEURL?>images/food/<?php echo e($image_name);?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
                                           </div>
                                          <?php
                                      }
@@ -76,10 +78,10 @@
                     
     
                     <div class="food-menu-desc">
-                        <h3><?php echo $title?></h3>
-                        <input type="hidden" name="food" value="<?php echo $title;?>">
-                        <p class="food-price"><?php echo $price?>NTD</p>
-                         <input type="hidden" name="price" value="<?php echo $price;?>">
+                        <h3><?php echo e($title);?></h3>
+                        <input type="hidden" name="food" value="<?php echo e($title);?>">
+                        <p class="food-price"><?php echo e($price);?>NTD</p>
+                         <input type="hidden" name="price" value="<?php echo e($price);?>">
                         <div class="order-label">Quantity</div>
                         <input type="number" name="qty" class="input-responsive" value="1" required>
                         
@@ -111,9 +113,13 @@
                     if(isset($_POST['submit']))
                     {
                         //Get all the detail from the form
-                        $food=$_POST['food'];
-                        $price=$_POST['price'];
-                        $qty=$_POST['qty'];
+                        //food name and price come from the database, so the customer can not change them
+                        $food=$title;
+                        $qty=(int)$_POST['qty'];
+                        if($qty<1)
+                        {
+                            $qty=1;
+                        }
                         $total=$price * $qty;
                         $order_date=date("Y-m-d H:i:s");
 

@@ -39,7 +39,7 @@
 
 				<tr>
 					<td colspan="2">		
-						<input type="hidden" name="id" value="<?php echo $id;?>" class="btn-secondary">
+						<input type="hidden" name="id" value="<?php echo e($id);?>" class="btn-secondary">
 						<input type="submit" name="submit" value="Change Password" class="btn-secondary">
 					</td>
 				</tr>
@@ -57,20 +57,20 @@
 			//Get the data from Form
 
 			$id=$_POST['id'];
-			$current_password=md5($_POST['current_password']);
-			$new_password=md5($_POST['new_password']);
-			$confirm_password =md5($_POST['confirm_password']);
+			$current_password=$_POST['current_password'];
+			$new_password=$_POST['new_password'];
+			$confirm_password =$_POST['confirm_password'];
 				
 			//check whether the user with current ID nad Current Password Exists or NOT
-			$sql="SELECT * FROM tbl_admin WHERE id=? AND password=?";
-			//check whether the Password and Confirm Password match or not
-			$res=db_query($conn,$sql,'is',array($id,$current_password));
+			$sql="SELECT * FROM tbl_admin WHERE id=?";
+			$res=db_query($conn,$sql,'i',array($id));
 
 			if($res==true)
 			{
 				//Check whether data is available or not
 				$count=mysqli_num_rows($res);
-				if($count==1)
+				//the admin exists and the current password is right
+				if($count==1 && admin_password_ok($conn,mysqli_fetch_assoc($res),$current_password))
 				{
 					//User Exists and Password can be changed
 					//echo "User Found";
@@ -79,6 +79,7 @@
 					{
 						//update password
 						//echo "Password Match";
+						$new_password=password_hash($new_password,PASSWORD_DEFAULT);
 						$sql2=" UPDATE tbl_admin SET
 							password=?
 							WHERE id=?

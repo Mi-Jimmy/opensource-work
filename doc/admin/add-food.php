@@ -65,7 +65,7 @@
 										$id=$row['id'];
 										$title=$row['title'];
 										?>
-										<option value="<?php echo $id?>"><?php echo $title ?></option>
+										<option value="<?php echo e($id);?>"><?php echo e($title);?></option>
 										<?php
 									}
 								}
@@ -150,7 +150,14 @@
 						//image selected
 						//A. rename the Image
 
-						$ext= end(explode('.',$image_name));
+						$ext=strtolower(pathinfo($image_name,PATHINFO_EXTENSION));
+						//only allow picture files, so a .php file can not be uploaded and run
+						if(!in_array($ext,array('jpg','jpeg','png','gif')) || getimagesize($_FILES['image']['tmp_name'])===false)
+						{
+							$_SESSION['upload']="<div class='error'>Only jpg, jpeg, png or gif images can be uploaded</div>";
+							header("location:".SITEURL.'admin/add-food.php');
+							die();
+						}
 						$image_name="Food-Name-".rand(000,999).'.'.$ext;
 
 						//B.upload image

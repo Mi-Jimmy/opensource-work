@@ -11,7 +11,7 @@
 		//Get the value and Delete
 		//echo "Get Value and Delete";
 		$id=$_GET['id'];
-		$image_name=$_GET['image_name'];
+		$image_name=basename($_GET['image_name']);
 
 		//Remove th phiscal image files is available
 		if($image_name!="")

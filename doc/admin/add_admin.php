@@ -54,7 +54,7 @@
 				
 		$full_name=$_POST['full_name'];
 		$username=$_POST['username'];
-		$password=md5($_POST['password']);//encription by md5
+		$password=password_hash($_POST['password'],PASSWORD_DEFAULT);//saved as a safe one-way hash
 
 		//SQL Query to Save the data into database
 		$sql ="INSERT INTO tbl_admin SET

@@ -50,19 +50,19 @@
 			<table class="tbl-30">
 				<tr>
 					<td>Food Name</td>
-					<td><b><?php echo $food;?></b></td>
+					<td><b><?php echo e($food);?></b></td>
 				</tr>
 
 				<tr>
 					<td>Price</td>
-					<td><b><?php echo $price;?>NTD</b></td>
+					<td><b><?php echo e($price);?>NTD</b></td>
 				</tr>
 
 
 				<tr>
 					<td>Qty</td>
 					<td>
-						<input type="number" name="qty" value="<?php echo $qty?>">
+						<input type="number" name="qty" value="<?php echo e($qty);?>">
 					</td>
 				</tr>
 
@@ -82,7 +82,7 @@
 					
 					<td>Customer Name</td>
 					<td>
-						<input type="text" name="customer_name" value="<?php echo $customer_name?>">
+						<input type="text" name="customer_name" value="<?php echo e($customer_name);?>">
 					</td>
 				</tr>
 
@@ -90,7 +90,7 @@
 					
 					<td>Customer Contact</td>
 					<td>
-						<input type="text" name="customer_contact" value="<?php echo $customer_contact?>">
+						<input type="text" name="customer_contact" value="<?php echo e($customer_contact);?>">
 					</td>
 				</tr>
 
@@ -98,7 +98,7 @@
 					
 					<td>Customer Email</td>
 					<td>
-						<input type="text" name="customer_email" value="<?php echo $customer_email?>">
+						<input type="text" name="customer_email" value="<?php echo e($customer_email);?>">
 					</td>
 				</tr>
 
@@ -106,7 +106,7 @@
 					
 					<td>Customer Address</td>
 					<td>
-						<textarea name="customer_address" cols="30" rows="5" ><?php echo $customer_address;?></textarea>
+						<textarea name="customer_address" cols="30" rows="5" ><?php echo e($customer_address);?></textarea>
 					</td>
 				</tr>
 
@@ -114,8 +114,8 @@
 				
 					
 					<td clospan="2">
-						<input type="hidden" name="id" value="<?php echo $id;?>">
-						<input type="hidden" name="price" value="<?php echo $price;?>">
+						<input type="hidden" name="id" value="<?php echo e($id);?>">
+						<input type="hidden" name="price" value="<?php echo e($price);?>">
 						<input type="submit" name="submit" value="Update Order" class="btn-secondary">
 					</td>
 				</tr>

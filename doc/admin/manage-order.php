@@ -65,29 +65,29 @@
 								?>
 								<tr>
 									<td><?php echo $sn++?></td>
-									<td><?php echo $food?></td>
-									<td><?php echo $price?></td>
-									<td><?php echo $qty?></td>
-									<td><?php echo $total?></td>
-									<td><?php echo $order_date?></td>
+									<td><?php echo e($food);?></td>
+									<td><?php echo e($price);?></td>
+									<td><?php echo e($qty);?></td>
+									<td><?php echo e($total);?></td>
+									<td><?php echo e($order_date);?></td>
 									<td>
 										<?php 
 											if($status=="Ordered"){
-												echo"<label>$status</lable>";
+												echo"<label>".e($status)."</label>";
 											}
 											else if($status=="On Delivery"){
-												echo"<label style='color:orange'>$status</label>";
+												echo"<label style='color:orange'>".e($status)."</label>";
 											}else if($status=="Delivery"){
-												echo"<label style='color:green'>$status</label>";
+												echo"<label style='color:green'>".e($status)."</label>";
 											}else if($status=="Cancelled"){
-												echo"<label style='color:red'>$status</label>";
+												echo"<label style='color:red'>".e($status)."</label>";
 											}
 										?>
 									</td>
-									<td><?php echo $customer_name?></td>
-									<td><?php echo $customer_contact?></td>
-									<td><?php echo $customer_email?></td>
-									<td><?php echo $customer_address?></td>
+									<td><?php echo e($customer_name);?></td>
+									<td><?php echo e($customer_contact);?></td>
+									<td><?php echo e($customer_email);?></td>
+									<td><?php echo e($customer_address);?></td>
 									<td>
 										<a href="<?php SITEURL?>update-order.php?id=<?php echo$id;?>" class="btn-secondary">Update Order</a>
 									</td>
