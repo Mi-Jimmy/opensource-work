@@ -8,10 +8,10 @@
         $category_id=$_GET['category_id'];
 
         //Get Category Title based on Category od
-        $sql="SELECT title FROM tbl_category WHERE id=$category_id";
+        $sql="SELECT title FROM tbl_category WHERE id=?";
 
         //execute the query
-        $res=mysqli_query($conn,$sql);
+        $res=db_query($conn,$sql,'i',array($category_id));
 
         //get the value from db
         $row=mysqli_fetch_assoc($res);
@@ -29,7 +29,7 @@
     <section class="food-search text-center">
         <div class="container">
             
-            <h2>Foods on <a href="#" class="text-white">"<?php echo $category_title; ?>"</a></h2>
+            <h2>Foods on <a href="#" class="text-white">"<?php echo e($category_title);?>"</a></h2>
 
         </div>
     </section>
@@ -46,10 +46,10 @@
             
 
                 //create sql query to get foods based on selected Category
-                $sql2="SELECT * FROM tbl_food WHERE category_id=$category_id";
+                $sql2="SELECT * FROM tbl_food WHERE category_id=?";
 
                 //exectue query
-                $res2=mysqli_query($conn,$sql2);
+                $res2=db_query($conn,$sql2,'i',array($category_id));
                 $count2=mysqli_num_rows($res2);
 
                 if($count2>0)
@@ -73,7 +73,7 @@
                                      else 
                                      {
                                          ?>
-                                          <img src="<?php echo SITEURL?>images/food/<?php echo $image_name;?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
+                                          <img src="<?php echo SITEURL?>images/food/<?php echo e($image_name);?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
                                          <?php
                                      }
 
@@ -82,14 +82,14 @@
                             </div>
 
                             <div class="food-menu-desc">
-                                <h4><?php echo $title;?></h4>
-                                <p class="food-price"><?php echo $price?>NTD</p>
+                                <h4><?php echo e($title);?></h4>
+                                <p class="food-price"><?php echo e($price);?>NTD</p>
                                 <p class="food-detail">
-                                    <?php echo $description;?>
+                                    <?php echo e($description);?>
                                 </p>
                                 <br>
 
-                                <a href="<?php echo SITEURL?>order.php?food_id=<?php echo $id;?>" class="btn btn-primary">Order Now</a>
+                                <a href="<?php echo SITEURL?>order.php?food_id=<?php echo e($id);?>" class="btn btn-primary">Order Now</a>
                             </div>
                         </div>
                         <?php

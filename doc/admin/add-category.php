@@ -107,7 +107,14 @@
 					
 						//Auto Rename our Image
 						//Get the Extension of our Image
-						$ext= end(explode('.',$image_name));
+						$ext=strtolower(pathinfo($image_name,PATHINFO_EXTENSION));
+						//only allow picture files, so a .php file can not be uploaded and run
+						if(!in_array($ext,array('jpg','jpeg','png','gif')) || getimagesize($_FILES['image']['tmp_name'])===false)
+						{
+							$_SESSION['upload']="<div class='error'>Only jpg, jpeg, png or gif images can be uploaded</div>";
+							header("location:".SITEURL.'admin/add-category.php');
+							die();
+						}
 
 						//Rename the Image 
 						$image_name="Food_Category_".rand(000,999).'.'.$ext;//e.g. food_category_834.jpg
@@ -139,14 +146,14 @@
 
 				//create SQL Query to Insert Category into Database
 				$sql="INSERT INTO tbl_category Set
-					title='$title',
-					image_name='$image_name',
-					featured='$featured',
-					active='$active';
+					title=?,
+					image_name=?,
+					featured=?,
+					active=?
 				";
 
 				//excute the query  and save in Database
-				$res=mysqli_query($conn,$sql);
+				$res=db_query($conn,$sql,'ssss',array($title,$image_name,$featured,$active));
 
 				//check whether the query executed or not and data added or not
 				if($res==true)

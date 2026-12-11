@@ -12,10 +12,10 @@
 
 
 			//Create SQL Query to Get the Details
-			$sql="SELECT * FROM tbl_admin WHERE id=$id";
+			$sql="SELECT * FROM tbl_admin WHERE id=?";
 
 			//excute the Query
-			$res=mysqli_query($conn,$sql);
+			$res=db_query($conn,$sql,'i',array($id));
 
 			//check whether the query is excuted or not
 			if($res==true)
@@ -34,7 +34,7 @@
 				else
 				{
 					//Redirect to Manage Admin Page
-					header('location:'.SITURL.'admin/manage-admin.php');
+					header('location:'.SITEURL.'admin/manage-admin.php');
 				}
 			}
 		?>
@@ -44,18 +44,18 @@
 				<tr>
 					<tr>
 					<td>Full Name</td>
-					<td><input type="text" name="full_name" value="<?php echo $full_name;?>"></td>
+					<td><input type="text" name="full_name" value="<?php echo e($full_name);?>"></td>
 				</tr>
 
 				<tr>
 					<td>Username:</td>
-					<td><input type="text" name="username" value="<?php echo $username;?>"></td>
+					<td><input type="text" name="username" value="<?php echo e($username);?>"></td>
 				</tr>
 
 
 				<tr>
 					<td colspan="2">	
-						<input type="hidden" name="id" value="<?php echo $id;?>" class="btn-secondary">
+						<input type="hidden" name="id" value="<?php echo e($id);?>" class="btn-secondary">
 						<input type="submit" name="submit" value="Update Admin" class="btn-secondary">
 					</td>		
 				</tr>
@@ -78,13 +78,13 @@
 
 		//craeate SQL Query to update Admin
 		$sql ="UPDATE tbl_admin SET
-		full_name='$full_name',
-		username='$username'
-		WHERE id='$id';
+		full_name=?,
+		username=?
+		WHERE id=?
 		";
 
 		//Execute the Query 
-		$res =mysqli_query($conn,$sql);
+		$res =db_query($conn,$sql,'ssi',array($full_name,$username,$id));
 
 		//check whether the query executed or not
 		if($res==true)

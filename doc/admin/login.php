@@ -53,18 +53,19 @@
 		//Process for Login
 		//Get the Data from Login form
 		$username = $_POST['username'];
-		$password = md5($_POST['password']);
+		$password = $_POST['password'];
 
-		//SQL check whetehter  the user with username and password exists or not
-		$sql="SELECT * FROM tbl_admin WHERE username='$username' AND password='$password'";
+		//SQL check whetehter  the user exists
+		$sql="SELECT * FROM tbl_admin WHERE username=?";
 
 		//execute the query
-		$res =mysqli_query($conn,$sql);
+		$res =db_query($conn,$sql,'s',array($username));
 
 		// count rows to check whether the user exist  or not
 		$count=mysqli_num_rows($res);
 
-		if($count==1)
+		//the user exists and the password is right
+		if($count==1 && admin_password_ok($conn,mysqli_fetch_assoc($res),$password))
 		{
 			//user available and login acecess
 			$_SESSION['login']="<div class='success'> Login Sucessful</div>";

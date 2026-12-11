@@ -10,7 +10,7 @@
                     $search=$_POST['search'];
             
             ?>
-            <h2>Foods on Your Search <a href="#" class="text-white">"<?php echo $search;?>"</a></h2>
+            <h2>Foods on Your Search <a href="#" class="text-white">"<?php echo e($search);?>"</a></h2>
 
         </div>
     </section>
@@ -28,10 +28,11 @@
                     
 
                     //SQL Query to Get food based on search Keyword
-                    $sql="SELECT * FROM tbl_food WHERE title LIKE '%$search%' OR description LIKE '%$search%' ";
+                    $sql="SELECT * FROM tbl_food WHERE title LIKE ? OR description LIKE ? ";
+                    $like='%'.$search.'%';
 
                     //Execute the Query
-                    $res=mysqli_query($conn,$sql);
+                    $res=db_query($conn,$sql,'ss',array($like,$like));
 
                     //count rows
                     $count=mysqli_num_rows($res);
@@ -58,7 +59,7 @@
                                              else 
                                              {
                                                  ?>
-                                                  <img src="<?php echo SITEURL?>images/food/<?php echo $image_name;?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
+                                                  <img src="<?php echo SITEURL?>images/food/<?php echo e($image_name);?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
                                                  <?php
                                              }
 
@@ -67,10 +68,10 @@
                                     </div>
 
                                     <div class="food-menu-desc">
-                                        <h4><?php echo $title;?></h4>
-                                        <p class="food-price"><?php echo $price?>NTD</p>
+                                        <h4><?php echo e($title);?></h4>
+                                        <p class="food-price"><?php echo e($price);?>NTD</p>
                                         <p class="food-detail">
-                                            <?php echo $description;?>
+                                            <?php echo e($description);?>
                                         </p>
                                         <br>
 

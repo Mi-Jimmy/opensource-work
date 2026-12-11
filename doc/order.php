@@ -9,9 +9,9 @@
             $food_id=$_GET['food_id'];
 
             //Get the details of selected food
-            $sql="SELECT * FROM tbl_food WHERE id=$food_id";
+            $sql="SELECT * FROM tbl_food WHERE id=?";
             //Execute the Query
-            $res=mysqli_query($conn,$sql);
+            $res=db_query($conn,$sql,'i',array($food_id));
             //count the rows
             $count=mysqli_num_rows($res);
             //check whether the data available
@@ -29,6 +29,7 @@
                 //food not available
                 //redirect to home page
                 header("location:".SITEURL);
+                exit();
             }
 
         }
@@ -36,6 +37,7 @@
         {
             //redirect to homepage
             header("location:".SITEURL);
+            exit();
         }
 
 
@@ -62,7 +64,7 @@
                                      {
                                          ?>
                                          <div class="food-menu-img">
-                                          <img src="<?php echo SITEURL?>images/food/<?php echo $image_name;?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
+                                          <img src="<?php echo SITEURL?>images/food/<?php echo e($image_name);?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
                                           </div>
                                          <?php
                                      }
@@ -76,10 +78,10 @@
                     
     
                     <div class="food-menu-desc">
-                        <h3><?php echo $title?></h3>
-                        <input type="hidden" name="food" value="<?php echo $title;?>">
-                        <p class="food-price"><?php echo $price?>NTD</p>
-                         <input type="hidden" name="price" value="<?php echo $price;?>">
+                        <h3><?php echo e($title);?></h3>
+                        <input type="hidden" name="food" value="<?php echo e($title);?>">
+                        <p class="food-price"><?php echo e($price);?>NTD</p>
+                         <input type="hidden" name="price" value="<?php echo e($price);?>">
                         <div class="order-label">Quantity</div>
                         <input type="number" name="qty" class="input-responsive" value="1" required>
                         
@@ -111,11 +113,15 @@
                     if(isset($_POST['submit']))
                     {
                         //Get all the detail from the form
-                        $food=$_POST['food'];
-                        $price=$_POST['price'];
-                        $qty=$_POST['qty'];
+                        //food name and price come from the database, so the customer can not change them
+                        $food=$title;
+                        $qty=(int)$_POST['qty'];
+                        if($qty<1)
+                        {
+                            $qty=1;
+                        }
                         $total=$price * $qty;
-                        $order_date=date("Y-m-d h:i:sa");
+                        $order_date=date("Y-m-d H:i:s");
 
                         $status="Ordered";//ordered  ,on delivery,canceled
                         $customer_name=$_POST['full-name'];
@@ -125,19 +131,19 @@
 
                         //create sql to save at data
                         $sql2="INSERT INTO tbl_order SET
-                            food='$food',
-                            price=$price,
-                            qty=$qty,
-                            total=$total,
-                            order_date='$order_date',
-                            status='$status',
-                            customer_name='$customer_name',
-                            customer_contact='$customer_contact',
-                            customer_email='$customer_email',
-                            customer_address='$customer_address'
+                            food=?,
+                            price=?,
+                            qty=?,
+                            total=?,
+                            order_date=?,
+                            status=?,
+                            customer_name=?,
+                            customer_contact=?,
+                            customer_email=?,
+                            customer_address=?
                              ";
                          
-                        $res2=mysqli_query($conn,$sql2);
+                        $res2=db_query($conn,$sql2,'sdidssssss',array($food,$price,$qty,$total,$order_date,$status,$customer_name,$customer_contact,$customer_email,$customer_address));
                         if($res2==true)
                         {
                             //query Execute

@@ -2,15 +2,17 @@
 
 	//Include constant.php here
 	include('../config/constants.php');
+	//only logged-in admins can delete
+	include('partials/login-check.php');
 
 	//get the ID of admin to be deleted
 	$id=$_GET['id'];
 		
 	//create SQL Query to Delete Admin
-	$sql="Delete FROM tbl_admin WHERE id=$id";
+	$sql="Delete FROM tbl_admin WHERE id=?";
 
 	//Execute the Query
-	$res=mysqli_query($conn,$sql);
+	$res=db_query($conn,$sql,'i',array($id));
 	//check whether the Query executed sucessfully or not
 	if($res==true)
 	{

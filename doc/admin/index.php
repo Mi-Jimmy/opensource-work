@@ -23,7 +23,7 @@
 
 						$count=mysqli_num_rows($res);
 					?>
-					<h1><?php echo $count;?></h1>
+					<h1><?php echo e($count);?></h1>
 					<br/>
 					Categories
 				</div>
@@ -38,7 +38,7 @@
 
 						$count2=mysqli_num_rows($res2);
 					?>
-					<h1><?php echo $count2?></h1>
+					<h1><?php echo e($count2);?></h1>
 					<br/>
 					Foods
 				</div>
@@ -52,7 +52,7 @@
 
 						$count3=mysqli_num_rows($res3);
 					?>
-					<h1><?php echo $count3;?></h1>
+					<h1><?php echo e($count3);?></h1>
 					<br/>
 					Total Orders
 				</div>

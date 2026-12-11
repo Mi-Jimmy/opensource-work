@@ -65,7 +65,7 @@
 										$id=$row['id'];
 										$title=$row['title'];
 										?>
-										<option value="<?php echo $id?>"><?php echo $title ?></option>
+										<option value="<?php echo e($id);?>"><?php echo e($title);?></option>
 										<?php
 									}
 								}
@@ -150,7 +150,14 @@
 						//image selected
 						//A. rename the Image
 
-						$ext= end(explode('.',$image_name));
+						$ext=strtolower(pathinfo($image_name,PATHINFO_EXTENSION));
+						//only allow picture files, so a .php file can not be uploaded and run
+						if(!in_array($ext,array('jpg','jpeg','png','gif')) || getimagesize($_FILES['image']['tmp_name'])===false)
+						{
+							$_SESSION['upload']="<div class='error'>Only jpg, jpeg, png or gif images can be uploaded</div>";
+							header("location:".SITEURL.'admin/add-food.php');
+							die();
+						}
 						$image_name="Food-Name-".rand(000,999).'.'.$ext;
 
 						//B.upload image
@@ -188,17 +195,17 @@
 				//create a sql query to save and add Food
 				//for numerical we do not need to pass value insoide quotes'' but for string value it is compulsory
 				$sql2="INSERT INTO tbl_food SET
-				title='$title',
-				description='$description',
-				price='$price',
-				image_name='$image_name',
-				category_id='$category',
-				featured='$featured',
-				active='$active'
+				title=?,
+				description=?,
+				price=?,
+				image_name=?,
+				category_id=?,
+				featured=?,
+				active=?
 				";
 
 				//execute
-				$res2=mysqli_query($conn,$sql2);
+				$res2=db_query($conn,$sql2,'ssdsiss',array($title,$description,$price,$image_name,$category,$featured,$active));
 				//4.Redirect
 				if($res2==true)
 				{

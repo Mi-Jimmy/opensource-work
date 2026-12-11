@@ -94,8 +94,8 @@
 								?>
 								<tr>
 									<td><?php echo $sn++;?></td>
-									<td><?php echo $title;?></td>
-									<td><?php echo $price;?>NTD</td>
+									<td><?php echo e($title);?></td>
+									<td><?php echo e($price);?>NTD</td>
 									<td>
 									<?php
 										if($image_name=="")
@@ -105,22 +105,22 @@
 										else
 										{
 											?>
-											<img src="<?php echo SITEURL;?>images/food/<?php echo $image_name;?>"width="100px";>
+											<img src="<?php echo SITEURL;?>images/food/<?php echo e($image_name);?>"width="100px";>
 											<?php
 										}
 										?>
 									</td>
 
 									<td>
-										<?php echo $featured;?>
+										<?php echo e($featured);?>
 									</td>
 
 									<td>
-										<?php echo $active;?>
+										<?php echo e($active);?>
 									</td>
 									<td>
-										<a href="<?php echo SITEURL;?>admin/update-food.php?id=<?php echo $id ?>" class="btn-secondary">Update Food</a>
-										<a href="<?php echo SITEURL;?>admin/delete-food.php?id=<?php echo $id;?>&image_name=<?php echo $image_name;?>" class="btn-danger">Delete Food</a>
+										<a href="<?php echo SITEURL;?>admin/update-food.php?id=<?php echo e($id);?>" class="btn-secondary">Update Food</a>
+										<a href="<?php echo SITEURL;?>admin/delete-food.php?id=<?php echo e($id);?>&image_name=<?php echo e($image_name);?>" class="btn-danger">Delete Food</a>
 									</td>
 								</tr>
 								<?php

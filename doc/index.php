@@ -45,7 +45,7 @@
                         $title=$row['title'];
                         $image_name=$row['image_name'];
                         ?>
-                        <a href="<?php echo SITEURL;?>category-foods.php?category_id=<?php echo $id;?>">
+                        <a href="<?php echo SITEURL;?>category-foods.php?category_id=<?php echo e($id);?>">
                             <div class="box-3 float-container">
                                 <?php
                                     if($image_name=="")
@@ -55,13 +55,13 @@
                                     else
                                     {
                                         ?>
-                                         <img src="<?php echo SITEURL;?>images/category/<?php echo $image_name;?>" alt="Pizza" class="img-responsive img-curve">
+                                         <img src="<?php echo SITEURL;?>images/category/<?php echo e($image_name);?>" alt="Pizza" class="img-responsive img-curve">
                                         <?php
                                     }
                                 ?>
                                
 
-                                <h3 class="float-text text-white"><?php echo $title?></h3>
+                                <h3 class="float-text text-white"><?php echo e($title);?></h3>
                             </div>
                         </a>
                         <?php
@@ -117,7 +117,7 @@
                                      else 
                                      {
                                          ?>
-                                          <img src="<?php echo SITEURL?>images/food/<?php echo $image_name;?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
+                                          <img src="<?php echo SITEURL?>images/food/<?php echo e($image_name);?>" alt="Chicke Hawain Pizza" class="img-responsive img-curve">
                                          <?php
                                      }
 
@@ -126,14 +126,14 @@
                             </div>
 
                             <div class="food-menu-desc">
-                                <h4><?php echo $title;?></h4>
-                                <p class="food-price"><?php echo $price?>NTD</p>
+                                <h4><?php echo e($title);?></h4>
+                                <p class="food-price"><?php echo e($price);?>NTD</p>
                                 <p class="food-detail">
-                                    <?php echo $description;?>
+                                    <?php echo e($description);?>
                                 </p>
                                 <br>
 
-                                <a href="<?php echo SITEURL?>order.php?food_id=<?php echo $id;?>" class="btn btn-primary">Order Now</a>
+                                <a href="<?php echo SITEURL?>order.php?food_id=<?php echo e($id);?>" class="btn btn-primary">Order Now</a>
                             </div>
                         </div>
                         <?php
