@@ -1,6 +1,8 @@
 <?php 
 	//include constantsfile
 	include('../config/constants.php');
+	//only logged-in admins can delete
+	include('partials/login-check.php');
 	
 	//echo"Delete Page"
 	//check whether the id and image_name value is set or not
@@ -32,9 +34,9 @@
 		//Delete Data from database
 
 		//SQL query delete data from database
-		$sql="DELETE FROM tbl_category WHERE id=$id";
+		$sql="DELETE FROM tbl_category WHERE id=?";
 		//execute
-		$res=mysqli_query($conn,$sql);
+		$res=db_query($conn,$sql,'i',array($id));
 
 		//check whether the data is deleted from database or not
 		if($res==true)

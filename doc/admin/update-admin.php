@@ -12,10 +12,10 @@
 
 
 			//Create SQL Query to Get the Details
-			$sql="SELECT * FROM tbl_admin WHERE id=$id";
+			$sql="SELECT * FROM tbl_admin WHERE id=?";
 
 			//excute the Query
-			$res=mysqli_query($conn,$sql);
+			$res=db_query($conn,$sql,'i',array($id));
 
 			//check whether the query is excuted or not
 			if($res==true)
@@ -78,13 +78,13 @@
 
 		//craeate SQL Query to update Admin
 		$sql ="UPDATE tbl_admin SET
-		full_name='$full_name',
-		username='$username'
-		WHERE id='$id';
+		full_name=?,
+		username=?
+		WHERE id=?
 		";
 
 		//Execute the Query 
-		$res =mysqli_query($conn,$sql);
+		$res =db_query($conn,$sql,'ssi',array($full_name,$username,$id));
 
 		//check whether the query executed or not
 		if($res==true)

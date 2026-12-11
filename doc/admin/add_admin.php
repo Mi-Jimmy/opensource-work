@@ -58,15 +58,15 @@
 
 		//SQL Query to Save the data into database
 		$sql ="INSERT INTO tbl_admin SET
-				full_name='$full_name',
-				username='$username',
-				password='$password'
+				full_name=?,
+				username=?,
+				password=?
 		";
 		//Execute Query and Save Data in Database
 		$conn=mysqli_connect('localhost','root','') or die(mysqli_error());
 		$db_select=mysqli_select_db($conn,'food-order') or die(mysqli_error());
 
-		$res =mysqli_query($conn,$sql) or die(mysqli_error($conn));
+		$res =db_query($conn,$sql,'sss',array($full_name,$username,$password)) or die(mysqli_error($conn));
 		
 		
 		//check the data insert it and display message

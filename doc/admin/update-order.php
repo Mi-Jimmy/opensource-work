@@ -13,8 +13,8 @@
 
 				//Get all other detail based on this id
 				//SQL Query
-				$sql="SELECT * FROM tbl_order WHERE id=$id";
-				$res=mysqli_query($conn,$sql);
+				$sql="SELECT * FROM tbl_order WHERE id=?";
+				$res=db_query($conn,$sql,'i',array($id));
 				//count the rows=
 				$count=mysqli_num_rows($res);
 
@@ -138,17 +138,17 @@
 				$customer_contact=$_POST['customer_contact'];
 
 				$sql2="UPDATE tbl_order SET
-						qty=$qty,
-						total=$total,
-						status='$status',
-						customer_name='$customer_name',
-						customer_contact='$customer_contact',
-						customer_address='$customer_address',
-						customer_email='$customer_email'
-						WHERE id=$id
+						qty=?,
+						total=?,
+						status=?,
+						customer_name=?,
+						customer_contact=?,
+						customer_address=?,
+						customer_email=?
+						WHERE id=?
 				";
 
-				$res2=mysqli_query($conn,$sql2);
+				$res2=db_query($conn,$sql2,'idsssssi',array($qty,$total,$status,$customer_name,$customer_contact,$customer_address,$customer_email,$id));
 				
 
 				if($res2==true)

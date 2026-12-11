@@ -9,9 +9,9 @@
             $food_id=$_GET['food_id'];
 
             //Get the details of selected food
-            $sql="SELECT * FROM tbl_food WHERE id=$food_id";
+            $sql="SELECT * FROM tbl_food WHERE id=?";
             //Execute the Query
-            $res=mysqli_query($conn,$sql);
+            $res=db_query($conn,$sql,'i',array($food_id));
             //count the rows
             $count=mysqli_num_rows($res);
             //check whether the data available
@@ -115,7 +115,7 @@
                         $price=$_POST['price'];
                         $qty=$_POST['qty'];
                         $total=$price * $qty;
-                        $order_date=date("Y-m-d h:i:sa");
+                        $order_date=date("Y-m-d H:i:s");
 
                         $status="Ordered";//ordered  ,on delivery,canceled
                         $customer_name=$_POST['full-name'];
@@ -125,19 +125,19 @@
 
                         //create sql to save at data
                         $sql2="INSERT INTO tbl_order SET
-                            food='$food',
-                            price=$price,
-                            qty=$qty,
-                            total=$total,
-                            order_date='$order_date',
-                            status='$status',
-                            customer_name='$customer_name',
-                            customer_contact='$customer_contact',
-                            customer_email='$customer_email',
-                            customer_address='$customer_address'
+                            food=?,
+                            price=?,
+                            qty=?,
+                            total=?,
+                            order_date=?,
+                            status=?,
+                            customer_name=?,
+                            customer_contact=?,
+                            customer_email=?,
+                            customer_address=?
                              ";
                          
-                        $res2=mysqli_query($conn,$sql2);
+                        $res2=db_query($conn,$sql2,'sdidssssss',array($food,$price,$qty,$total,$order_date,$status,$customer_name,$customer_contact,$customer_email,$customer_address));
                         if($res2==true)
                         {
                             //query Execute

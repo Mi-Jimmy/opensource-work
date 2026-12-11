@@ -62,9 +62,9 @@
 			$confirm_password =md5($_POST['confirm_password']);
 				
 			//check whether the user with current ID nad Current Password Exists or NOT
-			$sql="SELECT * FROM tbl_admin WHERE id=$id AND password='$current_password'";
+			$sql="SELECT * FROM tbl_admin WHERE id=? AND password=?";
 			//check whether the Password and Confirm Password match or not
-			$res=mysqli_query($conn,$sql);
+			$res=db_query($conn,$sql,'is',array($id,$current_password));
 
 			if($res==true)
 			{
@@ -80,10 +80,10 @@
 						//update password
 						//echo "Password Match";
 						$sql2=" UPDATE tbl_admin SET
-							password='$new_password'
-							WHERE id=$id;
+							password=?
+							WHERE id=?
 						";
-						$res2=mysqli_query($conn,$sql2);
+						$res2=db_query($conn,$sql2,'si',array($new_password,$id));
 						//check whether the query excuted or not;
 						if($res2==TRUE)
 						{

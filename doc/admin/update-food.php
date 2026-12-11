@@ -8,8 +8,8 @@
 		$id=$_GET['id'];
 		//sql query to get the select Food
 
-		$sql2="SELECT * FROM tbl_food WHERE id=$id";
-		$res2=mysqli_query($conn,$sql2);
+		$sql2="SELECT * FROM tbl_food WHERE id=?";
+		$res2=db_query($conn,$sql2,'i',array($id));
 
 		//get the values based on query executed
 		$row2=mysqli_fetch_assoc($res2);
@@ -226,16 +226,16 @@
 					$image_name=$current_image;
 				}
 				$sql3=" UPDATE tbl_food SET
-					title='$title',
-					image_name='$image_name',
-					description='$description',
-					price='$price',
-					category_id='$category',
-					featured='$featured',
-					active='$active'
-					WHERE id=$id
+					title=?,
+					image_name=?,
+					description=?,
+					price=?,
+					category_id=?,
+					featured=?,
+					active=?
+					WHERE id=?
 				";
-				$res3=mysqli_query($conn,$sql3);
+				$res3=db_query($conn,$sql3,'sssdissi',array($title,$image_name,$description,$price,$category,$featured,$active,$id));
 
 				//redirect
 				if($res3==true)

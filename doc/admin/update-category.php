@@ -13,8 +13,8 @@
 				{
 					//echo "Getting the Data";
 					$id=$_GET['id'];
-					$sql="SELECT * FROM tbl_category WHERE id=$id";
-					$res=mysqli_query($conn,$sql);
+					$sql="SELECT * FROM tbl_category WHERE id=?";
+					$res=db_query($conn,$sql,'i',array($id));
 					//count the rows to check whether the id is vaild or not
 					$count=mysqli_num_rows($res);
 
@@ -179,13 +179,13 @@
 				}
 				//update to database
 				$sql2=" UPDATE tbl_category SET
-					title='$title',
-					image_name='$image_name',
-					featured='$featured',
-					active='$active'
-					WHERE id=$id
+					title=?,
+					image_name=?,
+					featured=?,
+					active=?
+					WHERE id=?
 				";
-				$res2=mysqli_query($conn,$sql2);
+				$res2=db_query($conn,$sql2,'ssssi',array($title,$image_name,$featured,$active,$id));
 
 				//redirect
 				if($res2==true)

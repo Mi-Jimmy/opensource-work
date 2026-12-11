@@ -188,17 +188,17 @@
 				//create a sql query to save and add Food
 				//for numerical we do not need to pass value insoide quotes'' but for string value it is compulsory
 				$sql2="INSERT INTO tbl_food SET
-				title='$title',
-				description='$description',
-				price='$price',
-				image_name='$image_name',
-				category_id='$category',
-				featured='$featured',
-				active='$active'
+				title=?,
+				description=?,
+				price=?,
+				image_name=?,
+				category_id=?,
+				featured=?,
+				active=?
 				";
 
 				//execute
-				$res2=mysqli_query($conn,$sql2);
+				$res2=db_query($conn,$sql2,'ssdsiss',array($title,$description,$price,$image_name,$category,$featured,$active));
 				//4.Redirect
 				if($res2==true)
 				{

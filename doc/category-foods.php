@@ -8,10 +8,10 @@
         $category_id=$_GET['category_id'];
 
         //Get Category Title based on Category od
-        $sql="SELECT title FROM tbl_category WHERE id=$category_id";
+        $sql="SELECT title FROM tbl_category WHERE id=?";
 
         //execute the query
-        $res=mysqli_query($conn,$sql);
+        $res=db_query($conn,$sql,'i',array($category_id));
 
         //get the value from db
         $row=mysqli_fetch_assoc($res);
@@ -46,10 +46,10 @@
             
 
                 //create sql query to get foods based on selected Category
-                $sql2="SELECT * FROM tbl_food WHERE category_id=$category_id";
+                $sql2="SELECT * FROM tbl_food WHERE category_id=?";
 
                 //exectue query
-                $res2=mysqli_query($conn,$sql2);
+                $res2=db_query($conn,$sql2,'i',array($category_id));
                 $count2=mysqli_num_rows($res2);
 
                 if($count2>0)

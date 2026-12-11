@@ -139,14 +139,14 @@
 
 				//create SQL Query to Insert Category into Database
 				$sql="INSERT INTO tbl_category Set
-					title='$title',
-					image_name='$image_name',
-					featured='$featured',
-					active='$active';
+					title=?,
+					image_name=?,
+					featured=?,
+					active=?
 				";
 
 				//excute the query  and save in Database
-				$res=mysqli_query($conn,$sql);
+				$res=db_query($conn,$sql,'ssss',array($title,$image_name,$featured,$active));
 
 				//check whether the query executed or not and data added or not
 				if($res==true)

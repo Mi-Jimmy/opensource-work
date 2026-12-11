@@ -28,10 +28,11 @@
                     
 
                     //SQL Query to Get food based on search Keyword
-                    $sql="SELECT * FROM tbl_food WHERE title LIKE '%$search%' OR description LIKE '%$search%' ";
+                    $sql="SELECT * FROM tbl_food WHERE title LIKE ? OR description LIKE ? ";
+                    $like='%'.$search.'%';
 
                     //Execute the Query
-                    $res=mysqli_query($conn,$sql);
+                    $res=db_query($conn,$sql,'ss',array($like,$like));
 
                     //count rows
                     $count=mysqli_num_rows($res);

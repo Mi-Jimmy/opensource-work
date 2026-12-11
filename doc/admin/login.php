@@ -56,10 +56,10 @@
 		$password = md5($_POST['password']);
 
 		//SQL check whetehter  the user with username and password exists or not
-		$sql="SELECT * FROM tbl_admin WHERE username='$username' AND password='$password'";
+		$sql="SELECT * FROM tbl_admin WHERE username=? AND password=?";
 
 		//execute the query
-		$res =mysqli_query($conn,$sql);
+		$res =db_query($conn,$sql,'ss',array($username,$password));
 
 		// count rows to check whether the user exist  or not
 		$count=mysqli_num_rows($res);
